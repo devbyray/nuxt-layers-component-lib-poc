@@ -1,0 +1,10 @@
+{
+  "color": {
+    "primary": { "value": "#3b82f6", "comment": "Primaire kleur - default (blauw)" }
+  },
+  "font": {
+    "size": {
+      "base": { "value": "16px", "comment": "Basis lettergrootte" }
+    }
+  }
+}

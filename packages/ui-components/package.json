@@ -1,0 +1,28 @@
+{
+  "name": "@poc/ui-components",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs"
+    },
+    "./dist/style.css": "./dist/style.css",
+    "./dist/components/*": "./dist/components/*",
+    "./src/components/*": "./src/components/*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev":   "vite build --watch"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vue": "^3.4.0"
+  }
+}

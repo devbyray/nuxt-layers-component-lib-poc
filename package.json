@@ -1,0 +1,10 @@
+{
+  "name": "nuxt-layers-poc",
+  "private": true,
+  "scripts": {
+    "build:tokens": "pnpm --filter @poc/design-tokens build",
+    "build:ui":     "pnpm --filter @poc/ui-components build",
+    "dev":          "pnpm build:tokens && pnpm build:ui && pnpm --filter web-app dev",
+    "build":        "pnpm build:tokens && pnpm build:ui && pnpm --filter web-app build"
+  }
+}

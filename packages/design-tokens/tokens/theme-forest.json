@@ -1,0 +1,10 @@
+{
+  "color": {
+    "primary": { "value": "#16a34a", "comment": "Primaire kleur - forest (groen)" }
+  },
+  "font": {
+    "size": {
+      "base": { "value": "17px", "comment": "Basis lettergrootte" }
+    }
+  }
+}

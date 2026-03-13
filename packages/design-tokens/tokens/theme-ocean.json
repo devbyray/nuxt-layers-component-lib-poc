@@ -1,0 +1,10 @@
+{
+  "color": {
+    "primary": { "value": "#0d9488", "comment": "Primaire kleur - ocean (teal)" }
+  },
+  "font": {
+    "size": {
+      "base": { "value": "15px", "comment": "Basis lettergrootte" }
+    }
+  }
+}

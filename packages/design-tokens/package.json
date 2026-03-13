@@ -1,0 +1,15 @@
+{
+  "name": "@poc/design-tokens",
+  "version": "0.0.1",
+  "exports": {
+    "./dist/theme-default.css": "./dist/theme-default.css",
+    "./dist/theme-ocean.css":   "./dist/theme-ocean.css",
+    "./dist/theme-forest.css":  "./dist/theme-forest.css"
+  },
+  "scripts": {
+    "build": "node sd.config.js"
+  },
+  "devDependencies": {
+    "style-dictionary": "^3.9.2"
+  }
+}

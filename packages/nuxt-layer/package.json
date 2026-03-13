@@ -1,0 +1,16 @@
+{
+  "name": "@poc/nuxt-layer",
+  "version": "0.0.1",
+  "main": "./nuxt.config.ts",
+  "exports": {
+    ".": "./nuxt.config.ts"
+  },
+  "dependencies": {
+    "@poc/design-tokens": "workspace:*",
+    "@poc/ui-components": "workspace:*"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "^3.10.0",
+    "nuxt": "^3.10.0"
+  }
+}
