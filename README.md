@@ -235,6 +235,17 @@ import '@poc/ui-components/dist/BaseButton.css'
 
 ---
 
+## GitHub Copilot setup
+
+This repository uses the [github-copilot-starter](https://github.com/devbyray/github-copilot-starter) as the basis for the `.github` folder. It provides:
+
+- **`copilot-instructions.md`** — project context for GitHub Copilot
+- **Agent Skills** — dynamic, per-language guidelines (Vue, Nuxt, CSS, TypeScript, testing, commits, etc.)
+- **Custom Instructions** — always-active principles (SOLID/DRY/KISS, security, accessibility)
+- **Reusable Prompts** — code review, spec-driven workflow, and more
+
+---
+
 ## Tech stack
 
 | Package | Purpose |
