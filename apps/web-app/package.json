@@ -2,14 +2,14 @@
   "name": "web-app",
   "private": true,
   "scripts": {
-    "dev":     "nuxt dev",
-    "build":   "nuxt build",
+    "dev": "nuxt dev",
+    "build": "nuxt build",
     "preview": "nuxt preview"
   },
   "dependencies": {
     "@poc/nuxt-layer": "workspace:*"
   },
   "devDependencies": {
-    "nuxt": "^3.10.0"
+    "nuxt": "^4.4.2"
   }
 }
