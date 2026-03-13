@@ -1,3 +1,5 @@
+![Visualisation of Nuxt Layers + Component library POC](./architecture.png)
+
 # Nuxt Layers + Component Library POC
 
 A proof-of-concept monorepo that demonstrates how to build a **Vue 3 component library** and expose it to **Nuxt applications via a Nuxt Layer** — with proper CSS tree-shaking, multi-theme support via design tokens, and zero boilerplate for the consumer.
@@ -53,6 +55,7 @@ dist/
 This means a plain Vue app can import a single component and only pay for that component's JS and CSS — no unused code included.
 
 **Usage in a plain Vue app:**
+
 ```ts
 import { BaseButton } from '@poc/ui-components'
 import '@poc/ui-components/dist/BaseButton.css'
@@ -81,9 +84,9 @@ Using a component library in a Nuxt app without a dedicated layer requires the c
 ```ts
 // nuxt.config.ts — consumer has to figure all this out themselves
 export default defineNuxtConfig({
-  css: ['my-lib/dist/theme-default.css'],
-  components: [{ path: 'node_modules/my-lib/src/components', global: true }],
-  vite: { optimizeDeps: { include: ['my-lib'] } },
+	css: ['my-lib/dist/theme-default.css'],
+	components: [{ path: 'node_modules/my-lib/src/components', global: true }],
+	vite: { optimizeDeps: { include: ['my-lib'] } }
 })
 ```
 
@@ -96,20 +99,20 @@ The consumer simply extends the layer and sets their theme:
 ```ts
 // apps/web-app/nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ['@poc/nuxt-layer'],
-  uiComponents: { theme: 'forest' },
+	extends: ['@poc/nuxt-layer'],
+	uiComponents: { theme: 'forest' }
 })
 ```
 
 That's it. Nuxt handles the rest:
 
-| Feature | What happens automatically |
-|---|---|
-| Component registration | All components auto-imported via `addComponent` |
-| Tree-shaking | Nuxt only bundles components found in templates |
-| Theme CSS | Only `theme-forest.css` is loaded — not all 3 theme files |
-| `data-theme` attribute | Set on `<html>` server-side (SSR-safe) and client-side |
-| New components | Drop a `.vue` file into `ui-components/src/components/` — auto-discovered |
+| Feature                | What happens automatically                                                |
+| ---------------------- | ------------------------------------------------------------------------- |
+| Component registration | All components auto-imported via `addComponent`                           |
+| Tree-shaking           | Nuxt only bundles components found in templates                           |
+| Theme CSS              | Only `theme-forest.css` is loaded — not all 3 theme files                 |
+| `data-theme` attribute | Set on `<html>` server-side (SSR-safe) and client-side                    |
+| New components         | Drop a `.vue` file into `ui-components/src/components/` — auto-discovered |
 
 ---
 
@@ -191,7 +194,9 @@ pnpm build
 In `apps/web-app/nuxt.config.ts`:
 
 ```ts
-uiComponents: { theme: 'ocean' }  // 'default' | 'ocean' | 'forest'
+uiComponents: {
+	theme: 'ocean'
+} // 'default' | 'ocean' | 'forest'
 ```
 
 ### Add a new component
@@ -229,7 +234,7 @@ import '@poc/ui-components/dist/BaseButton.css'
 </script>
 
 <template>
-  <BaseButton>Click me</BaseButton>
+	<BaseButton>Click me</BaseButton>
 </template>
 ```
 
@@ -248,12 +253,12 @@ This repository uses the [github-copilot-starter](https://github.com/devbyray/gi
 
 ## Tech stack
 
-| Package | Purpose |
-|---|---|
-| [Nuxt 3](https://nuxt.com) | Application framework |
-| [Nuxt Layers](https://nuxt.com/docs/getting-started/layers) | Layer system for extending Nuxt apps |
-| [@nuxt/kit](https://nuxt.com/docs/guide/going-further/kit) | `defineNuxtModule`, `addComponent`, `createResolver` |
-| [Vue 3](https://vuejs.org) | Component framework |
-| [Vite](https://vitejs.dev) | Build tool (library mode, CSS code splitting) |
-| [Style Dictionary](https://amzn.github.io/style-dictionary/) | Design token transformation |
-| [pnpm workspaces](https://pnpm.io/workspaces) | Monorepo management |
+| Package                                                      | Purpose                                              |
+| ------------------------------------------------------------ | ---------------------------------------------------- |
+| [Nuxt 3](https://nuxt.com)                                   | Application framework                                |
+| [Nuxt Layers](https://nuxt.com/docs/getting-started/layers)  | Layer system for extending Nuxt apps                 |
+| [@nuxt/kit](https://nuxt.com/docs/guide/going-further/kit)   | `defineNuxtModule`, `addComponent`, `createResolver` |
+| [Vue 3](https://vuejs.org)                                   | Component framework                                  |
+| [Vite](https://vitejs.dev)                                   | Build tool (library mode, CSS code splitting)        |
+| [Style Dictionary](https://amzn.github.io/style-dictionary/) | Design token transformation                          |
+| [pnpm workspaces](https://pnpm.io/workspaces)                | Monorepo management                                  |
