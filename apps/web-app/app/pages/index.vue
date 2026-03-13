@@ -1,11 +1,11 @@
 <template>
   <main style="font-family: sans-serif; padding: 2rem;">
     <h1>Nuxt Layers PoC 🚀</h1>
-    <p>De knop hieronder gebruikt <code>--color-primary</code> en <code>--font-size-base</code> uit de design-tokens.</p>
+    <p>The button below uses <code>--color-primary</code> and <code>--font-size-base</code> from the design tokens.</p>
 
-    <!-- BaseButton is automatisch beschikbaar via de nuxt-layer plugin -->
+    <!-- BaseButton is automatically available via the nuxt-layer module -->
     <BaseButton @click="count++">
-      Klik mij! ({{ count }}x)
+      Click me! ({{ count }}x)
     </BaseButton>
   </main>
 </template>
